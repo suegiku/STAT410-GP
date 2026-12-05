@@ -1,7 +1,8 @@
 readme... hi
 # STAT 410 Term Project 3: Proportional Allocation vs. Post-Stratification
 
-**Group members:** Cheryl, Tania , Carl
+**Group members:** Cheryl, Tania, Carl
+
 
 We estimated the mean Wi-Fi download speed (Mbps) across rooms at SFU Burnaby. The population consisted of N = 548 classrooms, lecture halls, admin areas and study areas on the main campus (residences, the sports complex, auxiliary buildings, washrooms, janitorial spaces and offices excluded), taken from SFU Room Finder.
 
