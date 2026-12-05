@@ -17,17 +17,17 @@ Final Results:
 The estimates are nearly identical because speeds differ little between strata, and post-stratification was hurt by very small post-strata. See the report for the full discussion.
 
 ## Contents
-- `code/`: `SamplingComparison - w summary stats.R`, `SamplingComparison.R`, 
-- `slides/`: `STAT 410 - Proportional vs. Post Stratification.pptx`
-- `report/`: `410 report.docx`
-- `data/`:  `sfu_burnaby_rooms.xlsx`, `sampled_rooms_propalloc.csv`, `sampled_rooms_propalloc_COMPLETE.csv`
+- code: `SamplingComparison - w summary stats.R`, `SamplingComparison.R`, 
+- slides: `STAT 410 - Proportional vs. Post Stratification.pptx`
+- report: `410 report.docx`
+- data:  `sfu_burnaby_rooms.xlsx`, `sampled_rooms_propalloc.csv`, `sampled_rooms_propalloc_COMPLETE.csv`
   The data has no personal information.
 
 ## How to run
 
 1. Install R and the required packages: tidyverse, readxl.
 2. Download all code and data files. Make sure data files are in the same folder as code files.
-3. Run the scripts in `code/` in order (see the comments at the top of each file).
+3. Run the scripts in code in order (see the comments at the top of each file).
 4. Enjoy!
 
 
