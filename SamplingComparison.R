@@ -134,3 +134,50 @@ ybar_srs_e <- 2*z*sqrt(ybarvar_srs)
 ybar_srs_e
 
 #srs ~= strata prop alloc ~= room post strat
+
+#Sampling Method Comparison Plot (made with help of Gemini)
+
+# 1. Combine estimates and CIs into a tidy data frame
+comparison_df <- tibble(
+  Method = factor(
+    c("SRS", "Stratified (Prop. Alloc.)", "Post-Stratification (Room)"),
+    levels = c("SRS", "Stratified (Prop. Alloc.)", "Post-Stratification (Room)")
+  ),
+  Mean  = c(ybar_srs, strata_mean, room_mean),
+  Lower = c(ybar_srs_ci[1], strata_prop_ci[1], room_post_ci[1]),
+  Upper = c(ybar_srs_ci[2], strata_prop_ci[2], room_post_ci[2])
+)
+
+# 2. Plot means and 95% confidence intervals
+ggplot(comparison_df, aes(x = Method, y = Mean, color = Method)) +
+  
+  
+  # Error bars and point estimates
+  geom_errorbar(aes(ymin = Lower, ymax = Upper), width = 0.15, linewidth = 0.9) +
+  geom_point(size = 3.5) +
+  
+  # Direct data labels for exact means
+  geom_text(aes(label = round(Mean, 2)), hjust = -0.35, show.legend = FALSE) +
+  
+  # Upper CI bound label (just above the top bar)
+  geom_text(aes(y = Upper, label = round(Upper, 2)), 
+            vjust = -0.6, size = 3.2, show.legend = FALSE) +
+  
+  # Lower CI bound label (just below the bottom bar)
+  geom_text(aes(y = Lower, label = round(Lower, 2)), 
+            vjust = 1.6, size = 3.2, show.legend = FALSE) +
+  
+  coord_cartesian(ylim = c(100,130)) +
+  
+  # Labels and theme
+  labs(
+    title = "Estimated Mean Download Speed by Sampling Design",
+    subtitle = "Point estimates with 95% confidence intervals",
+    x = "Sampling Method",
+    y = "Download Speed (Mbps)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "none",
+    panel.grid.minor = element_blank()
+  )
